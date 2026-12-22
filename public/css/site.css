@@ -36,7 +36,7 @@ a { color: inherit; }
 .skip-link { position: fixed; z-index: 1000; top: -5rem; left: var(--f3); padding: var(--f2) var(--f3); border-radius: 999px; background: var(--lilac); color: #190d2b; }
 .skip-link:focus { top: var(--f3); }
 .header {
-  position: absolute;
+  position: fixed;
   z-index: 20;
   inset: 0 0 auto;
   display: flex;
@@ -70,13 +70,13 @@ a { color: inherit; }
 .resultados-busca a:hover,.resultados-busca a:focus-visible { background: rgba(200,162,255,.13); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hero { min-height: 100vh; padding: clamp(10rem,15vh,var(--f13)) var(--f5) var(--f5); }
-.hero-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(20rem,1.1fr) minmax(8rem,.45fr); align-items: center; gap: var(--f5); width: min(100%,100rem); min-height: calc(100vh - var(--f13)); margin: auto; }
-.hero-left { display: flex; flex-direction: column; align-items: flex-start; gap: var(--f3); }
+.hero-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(20rem,1.1fr); grid-template-rows: auto auto; grid-template-areas: "intro painel" "seletor painel"; align-content: center; align-items: center; gap: var(--f5); width: min(100%,100rem); min-height: calc(100vh - var(--f13)); margin: auto; }
+.hero-left { grid-area: intro; display: flex; flex-direction: column; align-items: flex-start; gap: var(--f3); }
 .fib-legenda { margin: 0; color: var(--muted); font-size: .65rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
 .titulo-display { margin: 0; font: clamp(var(--f8),7vw,8rem)/.88 var(--font-display); letter-spacing: -.025em; }
 .titulo-display .fina { color: rgba(255,255,255,.74); font-weight: 400; }
 .descricao { max-width: 37rem; margin: 0; color: rgba(255,255,255,.84); font-size: clamp(1rem,1.35vw,1.2rem); line-height: 1.7; }
-.hero-centro { position: relative; z-index: 2; display: grid; place-items: center; min-width: 0; perspective: 1200px; }
+.hero-centro { position: relative; z-index: 2; display: grid; grid-area: painel; place-items: center; min-width: 0; perspective: 1200px; }
 .painel-orbita { width: 100%; animation: float-in 1.2s cubic-bezier(.16,1,.3,1) both; }
 .painel-vazio { display: flex; min-height: min(58vh,34rem); flex-direction: column; align-items: center; justify-content: center; gap: var(--f5); padding: var(--f5); border-radius: var(--f5); text-align: center; }
 .painel-vazio .painel-grupo { margin: 0; color: var(--muted); font-size: .7rem; letter-spacing: .16em; }
@@ -89,7 +89,7 @@ a { color: inherit; }
 .fib-espiral span:nth-child(3) { left: 76%; top: 69%; color: var(--lilac); }
 .fib-espiral span:nth-child(4) { left: 13%; top: 67%; color: var(--crimson); }
 .fib-espiral span:nth-child(5) { left: 22%; top: 10%; color: var(--neon); }
-.fib-trilho { display: flex; align-items: center; justify-content: center; gap: var(--f3); pointer-events: none; }
+.fib-trilho { grid-area: seletor; display: flex; align-items: center; justify-content: flex-start; gap: var(--f3); pointer-events: none; }
 .fib-trilho .fib-legenda { writing-mode: vertical-rl; transform: rotate(180deg); }
 .fib-trilho ol { position: relative; display: flex; flex-direction: column; gap: var(--f2); margin: 0; padding: 0; list-style: none; }
 .fib-trilho ol::before { content: ""; position: absolute; top: var(--f3); bottom: var(--f3); left: 50%; width: 1px; background: linear-gradient(var(--crimson),var(--neon),var(--lilac)); opacity: .55; }
@@ -119,10 +119,11 @@ a { color: inherit; }
   .barra-superior { justify-content: center; flex-wrap: wrap; }
   .nav { justify-content: center; }
   .hero { padding-top: 12rem; }
-  .hero-content { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "painel" "seletor"; max-width: 43rem; gap: var(--f5); }
+  .hero-content { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto; grid-template-areas: "intro" "painel" "seletor"; max-width: 43rem; gap: var(--f5); }
   .hero-left { align-items: center; text-align: center; }
   .hero-centro { grid-area: painel; }
-  .hero-right { grid-area: seletor; flex-direction: row; }
+  .hero-right { grid-area: seletor; flex-direction: row; justify-content: center; }
+  .ferramenta { padding-top: 13rem; }
   .fib-trilho .fib-legenda { writing-mode: initial; transform: none; }
   .fib-trilho ol { flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .fib-trilho ol::before { top: 50%; right: var(--f3); bottom: auto; left: var(--f3); width: auto; height: 1px; }
