@@ -20,7 +20,7 @@ Para testar o adaptador da Vercel localmente, instale a Vercel CLI e execute:
 vercel dev
 ```
 
-O runtime Rust da Vercel está em beta. A função `api/axum.rs` adapta o router compartilhado em `src/lib.rs`; `vercel.json` envia as rotas da aplicação para essa função e inclui os assets públicos no bundle.
+O runtime Rust da Vercel está em beta. A função `api/axum.rs` adapta o router compartilhado em `src/lib.rs`; `vercel.json` envia as rotas da aplicação para essa função. Os assets estáticos ficam em `public/` e são servidos pelo Vercel.
 
 ## Estrutura
 
