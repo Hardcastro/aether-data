@@ -103,6 +103,7 @@ a { color: inherit; }
 .ferramenta header { margin-top: var(--f5); padding: var(--f5); border: 1px solid var(--edge); border-radius: var(--f5); background: var(--glass); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); }
 .ferramenta-titulo { margin: var(--f2) 0; font: clamp(var(--f8),6vw,var(--f13))/.98 var(--font-display); }
 .ferramenta-linha { max-width: 48rem; margin: 0; color: rgba(255,255,255,.84); font-size: 1.1rem; line-height: 1.7; }
+.fib-espiral-menor { width: min(100%,13rem); margin: var(--f5) auto 0; opacity: .72; }
 .aether-interativo { position: relative; isolation: isolate; transform-style: preserve-3d; transition: transform 220ms cubic-bezier(.2,.7,.2,1),border-color 220ms ease,box-shadow 220ms ease; }
 .aether-interativo::before { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(190px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,255,255,.2),transparent 72%); mix-blend-mode: screen; transition: opacity 180ms ease; }
 .aether-interativo:hover::before,.aether-interativo:focus-visible::before { opacity: 1; }

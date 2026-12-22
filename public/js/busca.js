@@ -1,8 +1,9 @@
 (() => {
   const campo = document.querySelector('#busca-site');
+  const botao = document.querySelector('.busca-site button');
   const saida = document.querySelector('.resultados-busca');
   const nav = document.querySelector('.nav');
-  if (!campo || !nav || !saida) return;
+  if (!campo || !botao || !nav || !saida) return;
   const areas = [...nav.querySelectorAll('a')].map(link => ({
     nome: link.textContent.trim(),
     href: link.getAttribute('href'),
@@ -30,6 +31,11 @@
   }
   campo.addEventListener('input', atualizar);
   campo.addEventListener('focus', atualizar);
+  botao.addEventListener('click', () => {
+    atualizar();
+    if (!campo.value.trim()) { campo.focus(); return; }
+    saida.querySelector('a')?.click();
+  });
   document.addEventListener('pointerdown', e => {
     if (!e.target.closest('.busca-site')) { saida.hidden = true; }
   });
