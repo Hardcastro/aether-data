@@ -35,13 +35,17 @@ function renderizador(canvas) {
       vec2 p = gl_PointCoord * 2.0 - 1.0;
       float s = sin(a), k = cos(a);
       p = mat2(k, -s, s, k) * p;
-      p.y *= 1.65;
-      float d = length(p);
+      p.y *= 1.45;
+      float d = abs(p.x) + abs(p.y);
       if (d > 1.0) discard;
       vec3 cor = c < 0.5 ? vec3(0.863, 0.078, 0.235)
                : c < 1.5 ? vec3(0.224, 1.0, 0.078)
                          : vec3(0.784, 0.635, 1.0);
-      gl_FragColor = vec4(cor, (1.0 - smoothstep(0.55, 1.0, d)) * 0.88);
+      float facet = step(0.0, p.x) * 0.18 + step(0.0, p.y) * 0.12;
+      float shine = 1.0 - smoothstep(0.0, 0.8, abs(p.x - p.y));
+      vec3 cristal = cor * (0.62 + facet + shine * 0.48);
+      float borda = smoothstep(1.0, 0.78, d);
+      gl_FragColor = vec4(cristal, borda * 0.94);
     }
   `));
   gl.linkProgram(programa);
@@ -93,9 +97,25 @@ async function iniciarCampo() {
       for (let i = 0; i < pontos.length; i += 5) {
         const [x, y, raio, angulo, cor] = pontos.subarray(i, i + 5);
         ctx.fillStyle = cores[cor];
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angulo);
         ctx.beginPath();
-        ctx.ellipse(x, y, raio * 1.35, raio * 0.7, angulo, 0, Math.PI * 2);
+        ctx.moveTo(0, -raio * 1.35);
+        ctx.lineTo(raio * 1.1, 0);
+        ctx.lineTo(0, raio * 1.35);
+        ctx.lineTo(-raio * 1.1, 0);
+        ctx.closePath();
         ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.45)';
+        ctx.lineWidth = Math.max(.5, raio * .12);
+        ctx.beginPath();
+        ctx.moveTo(0, -raio * 1.35);
+        ctx.lineTo(0, raio * 1.35);
+        ctx.moveTo(-raio * 1.1, 0);
+        ctx.lineTo(raio * 1.1, 0);
+        ctx.stroke();
+        ctx.restore();
       }
     };
   }
